@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101321">
+<title>시온의 팬메이드 iPhone</title>
+<style>
+:root{--ink:#fff;--muted:rgba(255,255,255,.68);--glass:rgba(255,255,255,.14);--line:rgba(255,255,255,.2)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);overflow:hidden}
+body{background:radial-gradient(ellipse at 18% 15%,#7b6ed1 0,transparent 34%),radial-gradient(ellipse at 80% 25%,#d17ca8 0,transparent 30%),linear-gradient(145deg,#101426,#293b65 52%,#18152f)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.phone{position:relative;width:min(100vw,470px);height:min(100dvh,960px);min-height:540px;margin:auto;overflow:hidden;background:linear-gradient(160deg,rgba(14,20,43,.18),rgba(11,13,30,.45));}
+@media(min-width:600px){body{display:grid;place-items:center;padding:18px}.phone{height:min(94dvh,900px);border:7px solid #17191f;border-radius:48px;box-shadow:0 25px 90px #0009}}
+.wall{position:absolute;inset:0;background:radial-gradient(circle at 70% 22%,#f3b7d3 0,transparent 20%),radial-gradient(circle at 28% 48%,#8e9de8 0,transparent 32%),linear-gradient(145deg,#19264a,#5b5b9c 48%,#d18bb0);transition:background .3s}
+.wall:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 20%,#ffffff18 50%,transparent 72%);mix-blend-mode:screen}
+.status{position:absolute;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12px;font-weight:700;z-index:5;text-shadow:0 1px 8px #0005}
+.status-right{display:flex;gap:7px;align-items:center}.signal{letter-spacing:-2px}.battery{width:19px;height:9px;border:1.4px solid white;border-radius:3px;position:relative}.battery:before{content:"";position:absolute;inset:1.5px 3px 1.5px 1.5px;background:white;border-radius:1px}.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:white;border-radius:0 2px 2px 0}
+.screen{position:absolute;inset:38px 0 0;z-index:2}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:9vh;touch-action:pan-y;transition:opacity .28s,transform .35s}
+.lock .date{font-size:18px;font-weight:600;text-shadow:0 2px 12px #0005}
+.clock{font-size:clamp(76px,20vw,112px);font-weight:200;letter-spacing:-5px;line-height:1.05;text-shadow:0 3px 24px #0003;font-variant-numeric:tabular-nums}
+.lock-note{margin-top:18vh;padding:12px 18px;border:1px solid #ffffff30;background:#ffffff17;backdrop-filter:blur(18px);border-radius:20px;font-size:13px;color:#fff}
+.swipe-area{position:absolute;bottom:0;left:0;right:0;height:100px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;z-index:8;touch-action:pan-y}
+.swipe-hint{font-size:12px;color:#fffe;text-shadow:0 2px 8px #0008;display:flex;flex-direction:column;align-items:center;gap:8px;animation:bob 1.7s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.home{display:none;padding:26px 23px 24px;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.welcome{font-size:14px;font-weight:600;text-shadow:0 2px 10px #0005;margin:4px 2px 22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;background:none;padding:0}
+.icon{width:clamp(52px,14vw,66px);height:clamp(52px,14vw,66px);border-radius:17px;display:grid;place-items:center;box-shadow:inset 0 1px 1px #ffffff8c,0 6px 15px #0003;position:relative;overflow:hidden}
+.icon:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff4d,transparent 48%,#00000015)}
+.icon svg{width:62%;height:62%;position:relative;filter:drop-shadow(0 1px 1px #0002)}
+.app-name{font-size:11px;text-shadow:0 1px 5px #0008;white-space:nowrap}
+.dock{position:absolute;left:15px;right:15px;bottom:17px;height:91px;padding:12px 10px;display:flex;justify-content:space-around;align-items:center;background:#ffffff27;border:1px solid #ffffff38;border-radius:28px;backdrop-filter:blur(24px)}
+.dock .app-name{display:none}.dock .icon{width:clamp(48px,13vw,60px);height:clamp(48px,13vw,60px)}
+.page-dots{display:flex;justify-content:center;gap:6px;margin:23px 0 0}.dot{width:5px;height:5px;background:#ffffff65;border-radius:50%}.dot.active{width:16px;background:#fff;border-radius:8px}
+.edit-btn{position:absolute;top:8px;right:17px;z-index:9;padding:8px 12px;border-radius:18px;background:#ffffff24;border:1px solid #ffffff35;backdrop-filter:blur(12px);font-size:11px}
+.appview{display:none;position:absolute;inset:0;z-index:10;background:#f5f5fa;color:#20212a;overflow:auto;padding:52px 22px 30px;animation:appear .25s}
+.appview h2{font-size:27px;margin:8px 0 20px}.appview p{line-height:1.65;color:#555}.back{position:absolute;top:15px;left:17px;background:#e7e8ef;color:#333;border-radius:18px;padding:8px 13px;font-size:13px}
+.card{background:white;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #2020400b}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.photo-tile{aspect-ratio:1;background:linear-gradient(135deg,#b9c6ed,#d7a7c5);border-radius:14px;display:grid;place-items:center;font-size:30px}
+.edit-panel{display:none;position:absolute;z-index:20;inset:48px 14px 16px;padding:18px;border-radius:25px;background:#171b2deF;border:1px solid #ffffff3d;backdrop-filter:blur(24px);overflow:auto}
+.edit-panel h3{margin:0 0 14px}.edit-panel label{display:block;font-size:12px;color:#d8d9e8;margin:13px 0 6px}.edit-panel input,.edit-panel textarea{width:100%;border:1px solid #ffffff35;background:#ffffff16;border-radius:11px;padding:11px;color:white;font:inherit}.edit-panel textarea{min-height:65px;resize:vertical}.edit-actions{display:flex;gap:8px;margin-top:16px}.edit-actions button{flex:1;padding:11px;border-radius:13px;background:#ffffff25}.edit-actions .primary{background:#8c83e9}
+.home-indicator{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:112px;height:4px;border-radius:4px;background:#ffffffb8;z-index:25}
+.toast{position:absolute;bottom:115px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:20px;background:#111c;color:white;font-size:12px;z-index:30;display:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+ <div class="wall" id="wall"></div>
+ <div class="status"><span id="statusTime">9:41</span><span class="status-right"><span>●●●</span><span class="signal">▮▮▮</span><span>Wi‑Fi</span><span class="battery"></span></span></div>
+ <button class="edit-btn" id="editBtn">꾸미기 ✦</button>
+ <section class="screen lock" id="lock">
+   <div class="date" id="lockDate">12월 31일 목요일</div>
+   <div class="clock" id="lockClock">18:48</div>
+   <div class="lock-note">✦&nbsp; 시온의 작은 하루에 오신 걸 환영해요</div>
+ </section>
+ <div class="swipe-area" id="swipeArea"><div class="swipe-hint"><span>⌃</span><span>위로 쓸어올려 열기</span></div></div>
+ <section class="screen home" id="home">
+  <div class="welcome" id="welcome">오늘도 반가워요 ✦</div>
+  <div class="grid" id="grid"></div>
+  <div class="page-dots"><span class="dot active"></span><span class="dot"></span></div>
+  <div class="dock" id="dock"></div>
+ </section>
+ <section class="appview" id="appview"><button class="back" id="back">‹ 홈</button><div id="appcontent"></div></section>
+ <section class="edit-panel" id="editPanel">
+  <h3>화면 꾸미기 ✦</h3>
+  <label>홈 화면 인사말</label><input id="greetingInput" maxlength="35" placeholder="오늘도 반가워요 ✦">
+  <label>잠금 화면 문구</label><input id="lockInput" maxlength="50" placeholder="시온의 작은 하루에 오신 걸 환영해요">
+  <label>배경 이미지 선택</label><input type="file" id="wallInput" accept="image/*">
+  <div class="edit-actions"><button id="closeEdit">닫기</button><button class="primary" id="saveEdit">저장하기</button></div>
+  <p style="font-size:11px;color:#bfc2d8;line-height:1.5">꾸민 내용은 현재 브라우저에 저장돼요. 다른 사람에게도 같은 기본 화면을 보여주려면 프로젝트 파일을 수정해 다시 게시해야 해요.</p>
+ </section>
+ <div class="toast" id="toast"></div>
+ <div class="home-indicator"></div>
+</div>
+<script>
+const apps=[
+ {name:"사진",emoji:"🌈",bg:"linear-gradient(145deg,#ffb45c,#f06c9b,#8b77db)",desc:"시온의 순간들을 모아두는 사진 보관함이에요.",kind:"photos"},
+ {name:"카카오톡",emoji:"💬",bg:"linear-gradient(145deg,#ffe66b,#ffc928)",desc:"팬메이드로 상상해 보는 대화 화면이에요.",kind:"chat"},
+ {name:"인스타그램",emoji:"◎",bg:"linear-gradient(145deg,#7b5ce1,#e44f91,#ffad65)",desc:"오늘의 기록을 남기는 공간이에요.",kind:"insta"},
+ {name:"음악",emoji:"♫",bg:"linear-gradient(145deg,#ff7a9b,#a45de1)",desc:"좋아하는 음악을 듣는 플레이어예요.",kind:"music"},
+ {name:"캘린더",emoji:"31",bg:"linear-gradient(145deg,#fff,#e9edf8)",fg:"#e85c65",desc:"오늘 날짜를 확인해 보세요.",kind:"calendar"},
+ {name:"메모",emoji:"📝",bg:"linear-gradient(145deg,#fff0a4,#f5c95d)",desc:"아이디어와 작은 메모를 적어두는 곳이에요.",kind:"notes"},
+ {name:"Safari",emoji:"🧭",bg:"linear-gradient(145deg,#6ed7ff,#2777db)",desc:"상상 속 인터넷 브라우저예요.",kind:"safari"},
+ {name:"설정",emoji:"⚙",bg:"linear-gradient(145deg,#c8d0dc,#718096)",desc:"팬메이드 기기의 설정 화면이에요.",kind:"settings"}
+];
+const dockApps=[
+ {name:"전화",emoji:"☎",bg:"linear-gradient(145deg,#71e6a3,#19ad68)",kind:"phone"},
+ {name:"메시지",emoji:"●",bg:"linear-gradient(145deg,#8af1a9,#25bd70)",kind:"chat"},
+ {name:"음악",emoji:"♫",bg:"linear-gradient(145deg,#ff7a9b,#a45de1)",kind:"music"},
+ {name:"사진",emoji:"🌈",bg:"linear-gradient(145deg,#ffb45c,#f06c9b,#8b77db)",kind:"photos"}
+];
+const iconHTML=a=>`<button class="app" data-kind="${a.kind}"><span class="icon" style="background:${a.bg};color:${a.fg||'#fff'}"><span style="font-size:29px;font-weight:700;line-height:1">${a.emoji}</span></span><span class="app-name">${a.name}</span></button>`;
+document.getElementById("grid").innerHTML=apps.map(iconHTML).join("");
+document.getElementById("dock").innerHTML=dockApps.map(iconHTML).join("");
+function updateClock(){
+ const now=new Date(), time=now.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});
+ const date=now.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"});
+ document.getElementById("lockClock").textContent=time;
+ document.getElementById("statusTime").textContent=time;
+ document.getElementById("lockDate").textContent=date;
+}
+updateClock();setInterval(updateClock,1000);
+let unlocked=false,startY=0;
+const lock=document.getElementById("lock"),home=document.getElementById("home"),swipe=document.getElementById("swipeArea");
+function unlock(){if(unlocked)return;unlocked=true;lock.style.display="none";swipe.style.display="none";home.style.display="block";}
+function lockStart(e){startY=e.touches?e.touches[0].clientY:e.clientY}
+function lockEnd(e){let y=e.changedTouches?e.changedTouches[0].clientY:e.clientY;if(startY-y>35)unlock()}
+[lock,swipe].forEach(el=>{el.addEventListener("touchstart",lockStart,{passive:true});el.addEventListener("touchend",lockEnd,{passive:true});el.addEventListener("pointerdown",lockStart);el.addEventListener("pointerup",lockEnd)});
+lock.addEventListener("click",unlock);swipe.addEventListener("click",unlock);
+const view=document.getElementById("appview"),content=document.getElementById("appcontent");
+function openApp(kind){
+ const a=[...apps,...dockApps].find(x=>x.kind===kind)||apps[0];
+ const now=new Date();
+ let body="";
+ if(kind==="photos")body=`<h2>사진</h2><div class="photo-grid"><div class="photo-tile">✨</div><div class="photo-tile">🌙</div><div class="photo-tile">💜</div><div class="photo-tile">🌸</div></div><p>${a.desc}</p>`;
+ else if(kind==="chat")body=`<h2>카카오톡</h2><div class="card">시온 <small style="float:right;color:#999">오후 6:12</small><p>오늘 하루도 수고했어요! ✨</p></div><div class="card" style="text-align:right;background:#fff2b7">고마워요 💛</div><p>※ 실제 대화가 아닌 팬메이드 상상 콘텐츠입니다.</p>`;
+ else if(kind==="insta")body=`<h2>Instagram</h2><div class="card"><b>xion_daily_fan</b><div class="photo-tile" style="margin:12px 0;height:210px">💜 ✨</div><p>오늘도 반짝이는 하루 ✦</p>♡ 1,024</div>`;
+ else if(kind==="music")body=`<h2>음악</h2><div class="card" style="text-align:center;padding:30px"><div style="font-size:70px">🎧</div><h3>오늘의 플레이리스트</h3><p>좋아하는 노래를 떠올려 봐요.</p><button style="background:#887fe2;color:white;border-radius:20px;padding:10px 25px">▶ 재생</button></div>`;
+ else if(kind==="calendar")body=`<h2>캘린더</h2><div class="card"><div style="font-size:36px;font-weight:700">${now.getDate()}</div><b>${now.toLocaleDateString("ko-KR",{year:"numeric",month:"long",weekday:"long"})}</b><p>오늘도 좋은 하루 보내기 ✦</p></div>`;
+ else if(kind==="notes")body=`<h2>메모</h2><div class="card"><textarea style="width:100%;height:160px;border:0;outline:0;font:inherit" placeholder="여기에 메모를 적어보세요..."></textarea></div>`;
+ else if(kind==="safari")body=`<h2>Safari</h2><div class="card" style="border-radius:25px;text-align:center">⌕　검색 또는 웹사이트 입력</div><p>팬메이드 시뮬레이터의 가상 브라우저 화면이에요.</p>`;
+ else if(kind==="settings")body=`<h2>설정</h2><div class="card">✦ 디스플레이 및 밝기</div><div class="card">🔔 알림</div><div class="card">📱 이 기기에 관하여</div>`;
+ else body=`<h2>${a.name}</h2><div class="card">${a.desc}</div>`;
+ content.innerHTML=body;view.style.display="block";
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".app");if(b)openApp(b.dataset.kind)});
+document.getElementById("back").onclick=()=>view.style.display="none";
+const panel=document.getElementById("editPanel");
+document.getElementById("editBtn").onclick=()=>{document.getElementById("greetingInput").value=document.getElementById("welcome").textContent;document.getElementById("lockInput").value=document.querySelector(".lock-note").textContent.trim();panel.style.display="block"};
+document.getElementById("closeEdit").onclick=()=>panel.style.display="none";
+document.getElementById("saveEdit").onclick=()=>{document.getElementById("welcome").textContent=document.getElementById("greetingInput").value||"오늘도 반가워요 ✦";document.querySelector(".lock-note").textContent=document.getElementById("lockInput").value||"시온의 작은 하루에 오신 걸 환영해요";localStorage.setItem("xionGreeting",document.getElementById("welcome").textContent);localStorage.setItem("xionLock",document.querySelector(".lock-note").textContent);panel.style.display="none";toast("저장했어요 ✦")};
+document.getElementById("wallInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById("wall").style.background=`center/cover no-repeat url("${r.result}")`;localStorage.setItem("xionWallpaper",r.result)};r.readAsDataURL(f)};
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",1800)}
+if(localStorage.getItem("xionGreeting"))document.getElementById("welcome").textContent=localStorage.getItem("xionGreeting");
+if(localStorage.getItem("xionLock"))document.querySelector(".lock-note").textContent=localStorage.getItem("xionLock");
+if(localStorage.getItem("xionWallpaper"))document.getElementById("wall").style.background=`center/cover no-repeat url("${localStorage.getItem("xionWallpaper")}")`;
+</script>
+</body></html>
